@@ -8,8 +8,8 @@ import {
   type BoardDecorationVariant,
 } from '@/components/BoardDecoration'
 import { FeedLayout } from '@/components/FeedLayout'
+import { LazyNewThreadDialog } from '@/components/LazyNewThreadDialog'
 import { LoadingState } from '@/components/LoadingState'
-import { NewThreadDialog } from '@/components/NewThreadDialog'
 import { ThreadCard } from '@/components/ThreadCard'
 import { getBoardThemeStyle } from '@/lib/board-theme'
 import { useForum } from '@/lib/forum-context'
@@ -158,7 +158,7 @@ export function TopicPage() {
             )}
           </FeedLayout>
 
-          <NewThreadDialog
+          <LazyNewThreadDialog
             isOpen={composerOpen}
             onOpenChange={setComposerOpen}
             boardId={board.id}

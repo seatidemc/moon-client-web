@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-import { NewThreadDialog } from '@/components/NewThreadDialog'
+import { LazyNewThreadDialog } from '@/components/LazyNewThreadDialog'
 import { UserAvatar } from '@/components/UserAvatar'
 import { useForum } from '@/lib/forum-context'
 import { useBoards, useRecentReplies } from '@/lib/queries'
@@ -111,7 +111,7 @@ export function FeedSidebar({ boardSlug, boardColor }: FeedSidebarProps) {
         <Plus className="size-6" aria-hidden="true" />
       </Button>
 
-      <NewThreadDialog
+      <LazyNewThreadDialog
         isOpen={composerOpen}
         onOpenChange={setComposerOpen}
         boardId={board?.id}

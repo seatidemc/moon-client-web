@@ -590,6 +590,9 @@ export function RichTextEditor({
   }, [onQuickSendChange, quickSend])
 
   useEffect(() => {
+    // The editor can be mounted from a lazy route/dialog chunk and React may
+    // commit this effect before EditorContent has attached ProseMirror's view.
+    if (!editor.isInitialized) return
     editor.view.dom.classList.toggle('moon-editor-content-quick', quickSend)
   }, [editor, quickSend])
 

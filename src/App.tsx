@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { Toast } from '@heroui/react'
 import {
   Route,
@@ -7,16 +7,46 @@ import {
 } from 'react-router-dom'
 
 import { Layout } from '@/components/Layout'
+import { LoadingState } from '@/components/LoadingState'
 import { ForumProvider } from '@/lib/forum-store'
 import { scrollToAndEmphasize } from '@/lib/scroll'
-import { BoardsPage } from '@/pages/BoardsPage'
 import { HomePage } from '@/pages/HomePage'
-import { NotificationsPage } from '@/pages/NotificationsPage'
-import { NotFoundPage } from '@/pages/NotFoundPage'
-import { SearchPage } from '@/pages/SearchPage'
-import { ThreadPage } from '@/pages/ThreadPage'
-import { TopicPage } from '@/pages/TopicPage'
-import { UserPage } from '@/pages/UserPage'
+
+const BoardsPage = lazy(() =>
+  import('@/pages/BoardsPage').then((module) => ({
+    default: module.BoardsPage,
+  })),
+)
+const NotificationsPage = lazy(() =>
+  import('@/pages/NotificationsPage').then((module) => ({
+    default: module.NotificationsPage,
+  })),
+)
+const NotFoundPage = lazy(() =>
+  import('@/pages/NotFoundPage').then((module) => ({
+    default: module.NotFoundPage,
+  })),
+)
+const SearchPage = lazy(() =>
+  import('@/pages/SearchPage').then((module) => ({
+    default: module.SearchPage,
+  })),
+)
+const ThreadPage = lazy(() =>
+  import('@/pages/ThreadPage').then((module) => ({
+    default: module.ThreadPage,
+  })),
+)
+const TopicPage = lazy(() =>
+  import('@/pages/TopicPage').then((module) => ({
+    default: module.TopicPage,
+  })),
+)
+const UserPage = lazy(() =>
+  import('@/pages/UserPage').then((module) => ({
+    default: module.UserPage,
+  })),
+)
 
 function ScrollToTop() {
   const location = useLocation()
@@ -36,6 +66,23 @@ function ScrollToTop() {
   return null
 }
 
+function LazyPage({ children }: { children: ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <main
+          aria-busy="true"
+          className="mx-auto flex min-h-80 w-full max-w-[69.25rem] items-center justify-center px-4"
+        >
+          <LoadingState label="正在加载页面…" />
+        </main>
+      }
+    >
+      {children}
+    </Suspense>
+  )
+}
+
 export default function App() {
   return (
     <ForumProvider>
@@ -43,13 +90,62 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
-          <Route path="boards" element={<BoardsPage />} />
-          <Route path="topic/:slug" element={<TopicPage />} />
-          <Route path="thread/:id" element={<ThreadPage />} />
-          <Route path="user/:id" element={<UserPage />} />
-          <Route path="notifications" element={<NotificationsPage />} />
-          <Route path="search" element={<SearchPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+          <Route
+            path="boards"
+            element={
+              <LazyPage>
+                <BoardsPage />
+              </LazyPage>
+            }
+          />
+          <Route
+            path="topic/:slug"
+            element={
+              <LazyPage>
+                <TopicPage />
+              </LazyPage>
+            }
+          />
+          <Route
+            path="thread/:id"
+            element={
+              <LazyPage>
+                <ThreadPage />
+              </LazyPage>
+            }
+          />
+          <Route
+            path="user/:id"
+            element={
+              <LazyPage>
+                <UserPage />
+              </LazyPage>
+            }
+          />
+          <Route
+            path="notifications"
+            element={
+              <LazyPage>
+                <NotificationsPage />
+              </LazyPage>
+            }
+          />
+          <Route
+            path="search"
+            element={
+              <LazyPage>
+                <SearchPage />
+              </LazyPage>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <LazyPage>
+                <NotFoundPage />
+              </LazyPage>
+            }
+          />
         </Route>
       </Routes>
       <Toast.Provider placement="top" />

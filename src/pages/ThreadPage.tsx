@@ -13,13 +13,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import { BoardIcon } from '@/components/BoardIcon'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
-import { EditPostDialog } from '@/components/EditPostDialog'
+import { LazyEditPostDialog } from '@/components/LazyEditPostDialog'
+import {
+  LazyReplyComposer,
+  type ReplyComposerHandle,
+} from '@/components/LazyReplyComposer'
 import { LoadingState } from '@/components/LoadingState'
 import { PostContent } from '@/components/PostContent'
-import {
-  ReplyComposer,
-  type ReplyComposerHandle,
-} from '@/components/ReplyComposer'
 import { ThreadToc } from '@/components/ThreadToc'
 import { UserByline } from '@/components/UserByline'
 import { getBoardThemeStyle } from '@/lib/board-theme'
@@ -559,9 +559,15 @@ export function ThreadPage() {
         </div>
       </main>
 
-      <ReplyComposer ref={composerRef} threadId={thread.id} />
+      <LazyReplyComposer
+        ref={composerRef}
+        threadId={thread.id}
+        locked={thread.locked}
+        canCompose={Boolean(currentUser)}
+        onLogin={() => openLogin()}
+      />
 
-      <EditPostDialog
+      <LazyEditPostDialog
         isOpen={editTarget !== null}
         boardColor={board.color}
         onOpenChange={(isOpen) => {
