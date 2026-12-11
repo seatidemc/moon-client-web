@@ -9,6 +9,7 @@
     "gen:board-icons": "node scripts/generate-board-icons.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
+    "subset-gnu-unifont": "unifont-subset --source minecraft-sc-src/MinecraftSC-Regular.woff2 --output src/assets/fonts/MinecraftSC-Regular.woff2",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed"
   },
@@ -47,6 +48,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@seatidemc/unifont-subset": "github:seatidemc/unifont-subset#v0.1.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",

@@ -25,6 +25,13 @@ Unifont 采用 **SIL OFL 1.1**（也可选用 GPL-2.0+）许可证。
 - 字体家族名改为 `Minecraft SC`，PostScript 名为 `MinecraftSC-Regular`。
 - 去掉 hinting、字形名与 OpenType 布局表，以减小体积。
 
+## 站点字体子集
+
+`minecraft-sc-src/MinecraftSC-Regular.woff2` 保留完整构建源。站点文案变化后运行
+`npm run subset-gnu-unifont`，脚本会扫描 `src/`、`public/` 与 `index.html`，
+保留其中的汉字以及完整的 ASCII、Latin-1 和常用中英文标点，重新生成
+`src/assets/fonts/MinecraftSC-Regular.woff2`。未收录的动态中文内容会由 CSS 回退字体显示。
+
 ## 版权声明
 
 ```
