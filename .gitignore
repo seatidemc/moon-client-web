@@ -32,3 +32,5 @@ tests/e2e/.state.json
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*.local
