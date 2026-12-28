@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "npm run subset-gnu-unifont",
     "dev": "vite",
+    "prebuild": "npm run subset-gnu-unifont",
     "build": "tsc -b && vite build",
     "gen:board-icons": "node scripts/generate-board-icons.mjs",
     "lint": "oxlint",
